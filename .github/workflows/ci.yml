@@ -39,6 +39,7 @@ jobs:
           docker run -d --name lab6-stage -p 127.0.0.1:8080:8080 lab6:candidate
           docker inspect lab6-stage --format '{{.Image}}' > deployed-image-id.txt
           diff image-id.txt deployed-image-id.txt
+          sleep 3
           python3 test_probe.py > smoke-report.txt 2>&1
           echo 'Temporary staging passed. Runner cleanup removes this service.' >> smoke-report.txt
       - name: Capture evidence
